@@ -11,7 +11,7 @@ It uses a vanilla JavaScript custom element (`<curtain-configurator>`) and no th
 | `sections/curtain-configurator.liquid` | The product section, with fabric swatches as blocks |
 | `assets/curtain-pricing.js` | Pricing rules as pure functions |
 | `assets/curtain-configurator.js` | The custom element: inputs, live price, add to cart |
-| `assets/curtain-configurator.css` | Styles, with space reserved so updates cause no layout shift |
+| `assets/curtain-configurator.css` | BEM styles, with space reserved so updates cause no layout shift |
 | `templates/product.curtain.json` | Product template |
 | `snippets/line-item-options.liquid` | Cart line options, without the internal panel option |
 | `setup/` | Store setup script, its data, and the exported metaobject schema |

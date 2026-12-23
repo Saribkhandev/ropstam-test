@@ -90,13 +90,13 @@
 
 <div class="gradient color-{{ section.settings.color_scheme }}">
   <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
-    <curtain-configurator class="page-width section-{{ section.id }}-padding">
-      <div class="curtain">
-        <div class="curtain__media">
+    <curtain-configurator class="curtain-configurator page-width section-{{ section.id }}-padding">
+      <div class="curtain-configurator__layout">
+        <div class="curtain-configurator__media">
           {%- assign images = product.media | where: 'media_type', 'image' -%}
           {%- if images.size > 0 -%}
             {%- assign current_media = current_variant.featured_media | default: images.first -%}
-            <div class="curtain__frame">
+            <div class="curtain-configurator__frame">
               {%- for image in images -%}
                 {%- liquid
                   assign is_current = false
@@ -109,6 +109,7 @@
                   endif
                 -%}
                 <img
+                  class="curtain-configurator__image{% if is_current %} curtain-configurator__image--active{% endif %}"
                   src="{{ image | image_url: width: 1100 }}"
                   srcset="{{ image | image_url: width: 550 }} 550w, {{ image | image_url: width: 1100 }} 1100w, {{ image | image_url: width: 1600 }} 1600w"
                   sizes="(min-width: 990px) 50vw, 100vw"
@@ -118,24 +119,22 @@
                   loading="{{ loading }}"
                   fetchpriority="{{ priority }}"
                   data-media="{{ image.id }}"
-                  {% unless is_current %}
-                    hidden
-                  {% endunless %}
                 >
               {%- endfor -%}
             </div>
             {%- if images.size > 1 -%}
-              <ul class="curtain__thumbnails" role="list">
+              <ul class="curtain-configurator__thumbnails" role="list">
                 {%- for image in images -%}
                   <li>
                     <button
-                      class="curtain__thumbnail"
+                      class="curtain-configurator__thumbnail{% if image.id == current_media.id %} curtain-configurator__thumbnail--active{% endif %}"
                       type="button"
                       aria-label="{{ 'products.product.media.load_image' | t: index: forloop.index }}"
                       aria-current="{% if image.id == current_media.id %}true{% else %}false{% endif %}"
                       data-thumbnail="{{ image.id }}"
                     >
                       <img
+                        class="curtain-configurator__thumbnail-image"
                         src="{{ image | image_url: width: 140, height: 140, crop: 'center' }}"
                         alt=""
                         width="70"
@@ -149,29 +148,32 @@
             {%- endif -%}
           {%- else -%}
             <div
-              class="curtain__frame curtain__preview"
+              class="curtain-configurator__frame"
               style="--fabric-colour: {{ checked_colour | default: '#d8d2c4' }}"
               aria-hidden="true"
               data-preview
-            ></div>
+            >
+              <span class="curtain-configurator__preview-rail"></span>
+              <span class="curtain-configurator__preview-fabric"></span>
+            </div>
           {%- endif -%}
         </div>
 
-        <div class="curtain__details">
-          <h1 class="curtain__title">{{ product.title | escape }}</h1>
+        <div class="curtain-configurator__details">
+          <h1 class="curtain-configurator__title">{{ product.title | escape }}</h1>
 
           {%- if request.design_mode -%}
             {%- for block in section.blocks -%}
               {%- if is_configured and block.type == 'fabric_swatch' -%}
                 {%- unless colour_option.values contains block.settings.value -%}
-                  <p class="curtain__notice">
+                  <p class="curtain-configurator__notice">
                     Swatch "{{ block.settings.value | escape }}" is hidden: it does not match a value of the
                     {{ section.settings.colour_option | escape }} option.
                   </p>
                 {%- endunless -%}
               {%- endif -%}
             {%- endfor -%}
-            <p class="curtain__notice" data-setup-notice {% if is_configured %}hidden{% endif %}>
+            <p class="curtain-configurator__notice" data-setup-notice {% if is_configured %}hidden{% endif %}>
               This product is not ready. It needs the custom.curtain_pricing_tiers metafield and the options
               {{ section.settings.colour_option | escape }}, {{ section.settings.drop_option | escape }} and
               {{ settings.internal_variant_option | escape }}. See the README.
@@ -179,23 +181,24 @@
           {%- endif -%}
 
           {%- if is_configured -%}
-            <p class="curtain__price" aria-live="polite" data-price>{{ from_price }}</p>
+            <p class="curtain-configurator__price" aria-live="polite" data-price>{{ from_price }}</p>
 
             <form action="{{ routes.cart_add_url }}" method="post" autocomplete="off" novalidate>
-              <fieldset class="curtain__swatches">
-                <legend class="curtain__legend">
+              <fieldset class="curtain-configurator__swatches">
+                <legend class="curtain-configurator__label">
                   {{ 'products.curtain_configurator.fabric' | t }}:
-                  <strong data-fabric-name>{{ checked_value | escape }}</strong>
+                  <strong class="curtain-configurator__fabric-name" data-fabric-name>{{ checked_value | escape }}</strong>
                 </legend>
-                <div class="curtain__swatch-list">
+                <div class="curtain-configurator__swatch-list">
                   {%- for block in section.blocks -%}
                     {%- if block.type == 'fabric_swatch' and colour_option.values contains block.settings.value -%}
                       <label
-                        class="curtain__swatch"
+                        class="curtain-configurator__swatch"
                         title="{{ block.settings.value | escape }}"
                         {{ block.shopify_attributes }}
                       >
                         <input
+                          class="curtain-configurator__swatch-input"
                           type="radio"
                           name="fabric-{{ section.id }}"
                           value="{{ block.settings.value | escape }}"
@@ -205,9 +208,10 @@
                             checked
                           {% endif %}
                         >
-                        <span class="curtain__swatch-colour" style="--swatch-colour: {{ block.settings.colour }}">
+                        <span class="curtain-configurator__swatch-colour" style="--swatch-colour: {{ block.settings.colour }}">
                           {%- if block.settings.image != blank -%}
                             <img
+                              class="curtain-configurator__swatch-image"
                               src="{{ block.settings.image | image_url: width: 96, height: 96, crop: 'center' }}"
                               alt=""
                               width="48"
@@ -223,14 +227,14 @@
                 </div>
               </fieldset>
 
-              <div class="curtain__fields">
+              <div class="curtain-configurator__fields">
                 <div>
-                  <label class="curtain__label" for="CurtainWidth-{{ section.id }}">
+                  <label class="curtain-configurator__label" for="CurtainWidth-{{ section.id }}">
                     {{ 'products.curtain_configurator.width' | t }}
                   </label>
                   <div class="field">
                     <input
-                      class="field__input"
+                      class="curtain-configurator__control field__input"
                       id="CurtainWidth-{{ section.id }}"
                       type="number"
                       inputmode="numeric"
@@ -244,11 +248,15 @@
                   </div>
                 </div>
                 <div>
-                  <label class="curtain__label" for="CurtainDrop-{{ section.id }}">
+                  <label class="curtain-configurator__label" for="CurtainDrop-{{ section.id }}">
                     {{ 'products.curtain_configurator.drop' | t }}
                   </label>
                   <div class="select">
-                    <select class="select__select" id="CurtainDrop-{{ section.id }}" data-drop>
+                    <select
+                      class="curtain-configurator__control select__select"
+                      id="CurtainDrop-{{ section.id }}"
+                      data-drop
+                    >
                       {%- for value in drop_option.values -%}
                         <option
                           value="{{ value | escape }}"
@@ -260,20 +268,20 @@
                         </option>
                       {%- endfor -%}
                     </select>
-                    <span class="svg-wrapper">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
+                    <span class="curtain-configurator__caret svg-wrapper">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
                   </div>
                 </div>
               </div>
 
-              <p class="curtain__message" id="CurtainMessage-{{ section.id }}">
-                <span role="alert" data-message></span>
+              <p class="curtain-configurator__message" id="CurtainMessage-{{ section.id }}">
+                <span class="curtain-configurator__error" role="alert" data-message></span>
                 <span data-hint>
                   {{- 'products.curtain_configurator.width_hint' | t: min: min_width, max: max_width -}}
                 </span>
               </p>
 
               <button
-                class="curtain__submit product-form__submit button button--full-width button--primary"
+                class="curtain-configurator__submit product-form__submit button button--full-width button--primary"
                 type="submit"
                 aria-disabled="true"
                 {% if settings.cart_type != 'page' %}
@@ -281,7 +289,7 @@
                 {% endif %}
                 data-submit
               >
-                <span data-submit-label>{{ 'products.curtain_configurator.enter_width' | t }}</span>
+                <span class="curtain-configurator__submit-label" data-submit-label>{{ 'products.curtain_configurator.enter_width' | t }}</span>
                 {%- render 'loading-spinner' -%}
               </button>
 
@@ -347,7 +355,7 @@
           {%- endif -%}
 
           {%- if product.description != blank -%}
-            <div class="curtain__description rte">{{ product.description }}</div>
+            <div class="curtain-configurator__description rte">{{ product.description }}</div>
           {%- endif -%}
         </div>
       </div>
@@ -444,6 +452,11 @@
           "info": "Optional. Shown instead of the color."
         }
       ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Curtain configurator"
     }
   ]
 }

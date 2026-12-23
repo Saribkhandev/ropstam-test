@@ -13,6 +13,7 @@ if (!customElements.get('curtain-configurator')) {
         this.widthInput = this.querySelector('[data-width]');
         this.dropSelect = this.querySelector('[data-drop]');
         this.message = this.querySelector('[data-message]');
+        this.hint = this.querySelector('[data-hint]');
         this.price = this.querySelector('[data-price]');
         this.button = this.querySelector('[data-submit]');
         this.buttonLabel = this.querySelector('[data-submit-label]');
@@ -26,8 +27,14 @@ if (!customElements.get('curtain-configurator')) {
         );
 
         // The browser can restore form values after a back navigation without firing input events.
-        window.addEventListener('pageshow', () => this.update());
+        this.onPageShow = () => this.update();
+        window.addEventListener('pageshow', this.onPageShow);
         this.update();
+      }
+
+      // The theme editor replaces this element on every setting change.
+      disconnectedCallback() {
+        window.removeEventListener('pageshow', this.onPageShow);
       }
 
       get fabricInput() {
@@ -86,7 +93,6 @@ if (!customElements.get('curtain-configurator')) {
 
         this.setText(this.price, selection.price || this.config.fromPrice);
         this.setText(this.buttonLabel, selection.label);
-        this.button.toggleAttribute('data-ready', selection.status === 'ok');
         if (!this.loading) this.button.setAttribute('aria-disabled', String(selection.status !== 'ok'));
         if (selection.reason) this.reportSetupProblem(selection.reason);
 
@@ -104,6 +110,7 @@ if (!customElements.get('curtain-configurator')) {
 
       setMessage(text, isWidthError = false) {
         this.setText(this.message, text);
+        this.hint.hidden = Boolean(text);
         this.widthInput.setAttribute('aria-invalid', String(isWidthError));
       }
 
@@ -124,10 +131,14 @@ if (!customElements.get('curtain-configurator')) {
         const images = [...this.querySelectorAll('[data-media]')];
         if (!images.some((image) => image.dataset.media === id)) return;
 
-        images.forEach((image) => image.toggleAttribute('hidden', image.dataset.media !== id));
-        this.querySelectorAll('[data-thumbnail]').forEach((thumbnail) =>
-          thumbnail.setAttribute('aria-current', String(thumbnail.dataset.thumbnail === id))
+        images.forEach((image) =>
+          image.classList.toggle('curtain-configurator__image--active', image.dataset.media === id)
         );
+        this.querySelectorAll('[data-thumbnail]').forEach((thumbnail) => {
+          const isActive = thumbnail.dataset.thumbnail === id;
+          thumbnail.classList.toggle('curtain-configurator__thumbnail--active', isActive);
+          thumbnail.setAttribute('aria-current', String(isActive));
+        });
       }
 
       reportSetupProblem(reason) {
