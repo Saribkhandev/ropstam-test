@@ -1435,6 +1435,13 @@
         "default": false
       },
       {
+        "type": "text",
+        "id": "internal_variant_option",
+        "label": "Internal variant option",
+        "info": "Production-only option, never shown on curtain product pages or in the cart.",
+        "default": "Fabric Panels"
+      },
+      {
         "type": "header",
         "content": "t:settings_schema.cart.settings.cart_drawer.header"
       },

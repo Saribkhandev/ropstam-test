@@ -1,0 +1,254 @@
+curtain-configurator {
+  display: block;
+}
+
+.curtain {
+  display: grid;
+  gap: 3rem;
+}
+
+@media screen and (min-width: 990px) {
+  .curtain {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    gap: 6rem;
+    align-items: start;
+  }
+}
+
+/* Media: the frame has a fixed ratio, so swapping images never moves the page. */
+.curtain__frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  background: rgba(var(--color-foreground), 0.04);
+}
+
+.curtain__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.curtain__frame img[hidden] {
+  display: none;
+}
+
+.curtain__thumbnails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.curtain__thumbnail {
+  display: block;
+  width: 7rem;
+  height: 7rem;
+  padding: 0;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.15);
+  background: none;
+  cursor: pointer;
+}
+
+.curtain__thumbnail[aria-current='true'] {
+  border-color: rgb(var(--color-foreground));
+}
+
+.curtain__thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Drawn curtain in the selected fabric, shown until the product has images. Dawn hides empty divs by default. */
+.curtain__frame.curtain__preview {
+  display: block;
+}
+
+.curtain__preview::before,
+.curtain__preview::after {
+  content: '';
+  position: absolute;
+}
+
+.curtain__preview::before {
+  inset: 9% 8% 6%;
+  background-color: var(--fabric-colour);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.2) 0,
+    rgba(255, 255, 255, 0.22) 2.2%,
+    rgba(255, 255, 255, 0.04) 4%,
+    rgba(0, 0, 0, 0.2) 6.25%
+  );
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.15);
+  transition: background-color var(--duration-long) ease;
+}
+
+.curtain__preview::after {
+  inset: 7% 4% auto;
+  height: 1rem;
+  border-radius: 1rem;
+  background: rgb(var(--color-foreground));
+}
+
+/* Details */
+.curtain__title {
+  margin: 0 0 1rem;
+}
+
+.curtain__price {
+  min-height: 3.6rem;
+  margin: 0 0 2.4rem;
+  font-size: 2.4rem;
+  line-height: 3.6rem;
+  color: rgb(var(--color-foreground));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.curtain__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem;
+}
+
+.curtain__label,
+.curtain__legend {
+  display: block;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  font-size: 1.3rem;
+  line-height: 2rem;
+  letter-spacing: 0.06rem;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.curtain__legend strong {
+  color: rgb(var(--color-foreground));
+}
+
+.curtain__fields .field,
+.curtain__fields .select {
+  margin: 0;
+}
+
+.curtain__fields .field__input,
+.curtain__fields .select__select {
+  width: 100%;
+  margin: 0;
+  padding: 0 1.5rem;
+  font-size: 1.6rem;
+}
+
+.curtain__fields .select .svg-wrapper {
+  right: 1.5rem;
+}
+
+/* Two lines are always reserved, so a validation message never pushes the page down. */
+.curtain__message {
+  display: block;
+  min-height: 4rem;
+  margin: 0.6rem 0 1rem;
+  font-size: 1.3rem;
+  line-height: 2rem;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.curtain__message [data-message] {
+  color: rgb(180, 30, 30);
+}
+
+.curtain__message [data-message]:not(:empty) + [data-hint] {
+  display: none;
+}
+
+.curtain__swatches {
+  min-width: 0;
+  margin: 0 0 2.4rem;
+  padding: 0;
+  border: 0;
+}
+
+.curtain__swatch-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+}
+
+.curtain__swatch {
+  position: relative;
+}
+
+.curtain__swatch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.curtain__swatch-colour {
+  display: block;
+  overflow: hidden;
+  width: 4.8rem;
+  height: 4.8rem;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.25);
+  border-radius: 50%;
+  outline: 0.2rem solid transparent;
+  outline-offset: 0.3rem;
+  background: var(--swatch-colour);
+}
+
+.curtain__swatch-colour img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.curtain__swatch input:hover + .curtain__swatch-colour {
+  outline-color: rgba(var(--color-foreground), 0.35);
+}
+
+.curtain__swatch input:checked + .curtain__swatch-colour {
+  outline-color: rgb(var(--color-foreground));
+}
+
+.curtain__swatch input:focus-visible + .curtain__swatch-colour {
+  box-shadow: 0 0 0 0.8rem rgba(var(--color-foreground), 0.25);
+}
+
+.curtain__submit {
+  width: 100%;
+  min-height: 5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A full-width label keeps its box still when the price inside it changes length. */
+.curtain__submit [data-submit-label] {
+  flex: 1;
+}
+
+.curtain__description {
+  margin-top: 3rem;
+}
+
+.curtain__notice {
+  margin: 0 0 2rem;
+  padding: 1.2rem 1.5rem;
+  border: 0.1rem solid rgb(180, 30, 30);
+  font-size: 1.3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain__preview::before {
+    transition: none;
+  }
+}

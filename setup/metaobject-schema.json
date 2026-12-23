@@ -1,0 +1,149 @@
+{
+  "metaobjectDefinition": {
+    "name": "Curtain Pricing Tier",
+    "type": "curtain_pricing_tier",
+    "displayNameKey": "min_width",
+    "access": {
+      "storefront": "PUBLIC_READ"
+    },
+    "fieldDefinitions": [
+      {
+        "key": "min_width",
+        "name": "Min width",
+        "description": "Narrowest width in this tier, in cm.",
+        "required": true,
+        "type": {
+          "name": "number_integer"
+        }
+      },
+      {
+        "key": "max_width",
+        "name": "Max width",
+        "description": "Widest width in this tier, in cm.",
+        "required": true,
+        "type": {
+          "name": "number_integer"
+        }
+      },
+      {
+        "key": "panels_required",
+        "name": "Panels required",
+        "description": "Fabric panels to manufacture. Internal only.",
+        "required": true,
+        "type": {
+          "name": "number_integer"
+        }
+      },
+      {
+        "key": "base_price",
+        "name": "Base price",
+        "description": "Price at the shortest drop, in the store currency.",
+        "required": true,
+        "type": {
+          "name": "number_decimal"
+        }
+      },
+      {
+        "key": "price_per_drop_tier",
+        "name": "Price per drop tier",
+        "description": "Added for each drop step after the shortest.",
+        "required": true,
+        "type": {
+          "name": "number_decimal"
+        }
+      }
+    ]
+  },
+  "productMetafieldDefinition": {
+    "name": "Curtain pricing tiers",
+    "namespace": "custom",
+    "key": "curtain_pricing_tiers",
+    "ownerType": "PRODUCT",
+    "type": {
+      "name": "list.metaobject_reference"
+    },
+    "validations": [
+      {
+        "name": "metaobject_definition_id",
+        "value": "gid://shopify/MetaobjectDefinition/37535285345"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "handle": "width-50-120",
+      "fields": [
+        {
+          "key": "min_width",
+          "value": "50"
+        },
+        {
+          "key": "max_width",
+          "value": "120"
+        },
+        {
+          "key": "panels_required",
+          "value": "1"
+        },
+        {
+          "key": "base_price",
+          "value": "80.0"
+        },
+        {
+          "key": "price_per_drop_tier",
+          "value": "15.0"
+        }
+      ]
+    },
+    {
+      "handle": "width-121-240",
+      "fields": [
+        {
+          "key": "min_width",
+          "value": "121"
+        },
+        {
+          "key": "max_width",
+          "value": "240"
+        },
+        {
+          "key": "panels_required",
+          "value": "2"
+        },
+        {
+          "key": "base_price",
+          "value": "140.0"
+        },
+        {
+          "key": "price_per_drop_tier",
+          "value": "25.0"
+        }
+      ]
+    },
+    {
+      "handle": "width-241-360",
+      "fields": [
+        {
+          "key": "min_width",
+          "value": "241"
+        },
+        {
+          "key": "max_width",
+          "value": "360"
+        },
+        {
+          "key": "panels_required",
+          "value": "3"
+        },
+        {
+          "key": "base_price",
+          "value": "200.0"
+        },
+        {
+          "key": "price_per_drop_tier",
+          "value": "35.0"
+        }
+      ]
+    }
+  ]
+}

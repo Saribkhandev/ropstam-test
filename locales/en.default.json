@@ -114,6 +114,22 @@
     "collection_title": "Your collection's name"
   },
   "products": {
+    "curtain_configurator": {
+      "from_price": "From {{ price }}",
+      "fabric": "Fabric",
+      "width": "Width (cm)",
+      "drop": "Drop",
+      "width_hint": "Whole centimetres, from {{ min }} to {{ max }}.",
+      "add_to_cart": "Add to cart – {{ price }}",
+      "enter_width": "Enter your width",
+      "empty": "Enter a width to see your price.",
+      "not_whole": "Enter the width in whole centimetres, without decimals.",
+      "too_small": "The minimum width is {{ min }}cm.",
+      "too_large": "The maximum width is {{ max }}cm.",
+      "no_tier": "This width is not available. Try a slightly different width.",
+      "unavailable": "This combination is currently unavailable.",
+      "no_script": "Enable JavaScript to configure and order this product."
+    },
     "product": {
       "add_to_cart": "Add to cart",
       "choose_options": "Choose options",

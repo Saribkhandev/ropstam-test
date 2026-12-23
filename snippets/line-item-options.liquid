@@ -1,0 +1,44 @@
+{% doc %}
+  Renders a cart line's variant options, leaving out the internal production option (for example Fabric Panels) and
+  any option that a line item property already shows with the same name and value (for example Drop).
+
+  @param {line_item} item - The cart line item.
+  @param {string} [separator] - Text added after every option except the last.
+
+  @example
+  {% render 'line-item-options', item: item, separator: ', ' %}
+{% enddoc %}
+
+{%- liquid
+  assign last_visible = 0
+  assign hidden_positions = ','
+  for option in item.options_with_values
+    assign is_hidden = false
+    if option.name == settings.internal_variant_option
+      assign is_hidden = true
+    endif
+    for property in item.properties
+      if property.first == option.name and property.last == option.value
+        assign is_hidden = true
+      endif
+    endfor
+    if is_hidden
+      assign hidden_positions = hidden_positions | append: forloop.index | append: ','
+    else
+      assign last_visible = forloop.index
+    endif
+  endfor
+-%}
+
+{%- for option in item.options_with_values -%}
+  {%- assign position_key = ',' | append: forloop.index | append: ',' -%}
+  {%- unless hidden_positions contains position_key -%}
+    <div class="product-option">
+      <dt>{{ option.name }}:</dt>
+      <dd>
+        {{ option.value -}}
+        {%- if separator and forloop.index != last_visible %}{{ separator }}{% endif %}
+      </dd>
+    </div>
+  {%- endunless -%}
+{%- endfor -%}

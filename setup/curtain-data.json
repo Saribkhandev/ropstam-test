@@ -1,0 +1,38 @@
+{
+  "metaobject": {
+    "name": "Curtain Pricing Tier",
+    "type": "curtain_pricing_tier",
+    "displayNameKey": "min_width",
+    "access": { "storefront": "PUBLIC_READ" },
+    "fieldDefinitions": [
+      { "key": "min_width", "name": "Min width", "description": "Narrowest width in this tier, in cm.", "type": "number_integer", "required": true },
+      { "key": "max_width", "name": "Max width", "description": "Widest width in this tier, in cm.", "type": "number_integer", "required": true },
+      { "key": "panels_required", "name": "Panels required", "description": "Fabric panels to manufacture. Internal only.", "type": "number_integer", "required": true },
+      { "key": "base_price", "name": "Base price", "description": "Price at the shortest drop, in the store currency.", "type": "number_decimal", "required": true },
+      { "key": "price_per_drop_tier", "name": "Price per drop tier", "description": "Added for each drop step after the shortest.", "type": "number_decimal", "required": true }
+    ]
+  },
+  "metafield": {
+    "name": "Curtain pricing tiers",
+    "namespace": "custom",
+    "key": "curtain_pricing_tiers",
+    "type": "list.metaobject_reference"
+  },
+  "tiers": [
+    { "handle": "width-50-120", "min_width": 50, "max_width": 120, "panels_required": 1, "base_price": "80.00", "price_per_drop_tier": "15.00" },
+    { "handle": "width-121-240", "min_width": 121, "max_width": 240, "panels_required": 2, "base_price": "140.00", "price_per_drop_tier": "25.00" },
+    { "handle": "width-241-360", "min_width": 241, "max_width": 360, "panels_required": 3, "base_price": "200.00", "price_per_drop_tier": "35.00" }
+  ],
+  "product": {
+    "title": "Made to Measure Linen Curtain",
+    "handle": "made-to-measure-linen-curtain",
+    "productType": "Curtains",
+    "templateSuffix": "curtain",
+    "descriptionHtml": "<p>Linen-blend curtain, cut and sewn to your exact width. Choose a fabric, enter your width and pick a drop to see your price.</p>",
+    "options": {
+      "colour": { "name": "Colour", "values": ["Ivory", "Sage", "Navy"] },
+      "drop": { "name": "Drop", "values": ["150cm", "200cm", "250cm"] },
+      "panels": { "name": "Fabric Panels" }
+    }
+  }
+}
